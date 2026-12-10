@@ -1,0 +1,23 @@
+{
+  "name": "manners",
+  "version": "1.0.0",
+  "description": "Discipline skills for founders who let AI touch their business: clients, money, messages and promises. Ten laws, each learned the hard way, plus a hook that physically stops Claude from writing your API keys to disk.",
+  "author": {
+    "name": "Shehryar Ahmad",
+    "url": "https://github.com/shahryarahmad28"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "founders",
+    "operators",
+    "safety",
+    "secrets",
+    "business"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "network": {
+    "hosts": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "manners",
+  "description": "Discipline skills for founders who let AI touch their business.",
+  "owner": { "name": "Shehryar Ahmad", "url": "https://github.com/shahryarahmad28" },
+  "plugins": [
+    {
+      "name": "manners",
+      "description": "Ten laws for AI that touches clients, money, messages and promises. Plus a secret guard that blocks API keys before they hit disk.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
