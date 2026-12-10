@@ -3,13 +3,14 @@
 </p>
 
 <p align="center">
-  <b>Ten laws that stop Claude from embarrassing you in front of clients.</b><br>
-  Skills for founders and operators who let AI touch real business: clients, money, messages and promises.
+  <b>Ten laws that stop your AI from embarrassing you in front of clients.</b><br>
+  Works with every LLM and AI agent: Codex, Claude Code, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf and the rest.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1c1b17?style=flat-square" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/Claude%20Code-plugin-a6814a?style=flat-square" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/works%20with-every%20LLM-a6814a?style=flat-square" alt="Works with every LLM">
+  <img src="https://img.shields.io/badge/AGENTS.md-native-a6814a?style=flat-square" alt="AGENTS.md native">
   <img src="https://img.shields.io/badge/dependencies-none-1c1b17?style=flat-square" alt="No dependencies">
 </p>
 
@@ -46,15 +47,28 @@ Each skill tells the story.
 
 ## Install
 
-Inside Claude Code:
+**Any LLM, any agent** (Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Claude Code...):
+
+```bash
+git clone https://github.com/shahryarahmad28/manners.git
+manners/install.sh path/to/your/project     # or: manners/install.sh --global
+```
+
+That puts the ten laws in your project's `AGENTS.md` (plus `CLAUDE.md` and `GEMINI.md`), the
+skills in `.agents/skills/`, and a git pre-commit guard that blocks secrets, whichever AI
+wrote them. Run it twice and nothing duplicates. `--global` loads the laws in every project
+on your machine.
+
+**Just want the rules?** Copy [`AGENTS.md`](AGENTS.md) into your project. Done.
+
+**Claude Code plugin** (adds the write-time guard and auto-loads the laws):
 
 ```
 /plugin marketplace add shahryarahmad28/manners
 /plugin install manners@manners
 ```
 
-Restart Claude Code. That's it. The laws load at the start of every session, and the secret
-guard starts blocking keys straight away. No dependencies, no API keys, no account.
+No dependencies, no API keys, no account.
 
 ## The ten laws
 
@@ -78,11 +92,12 @@ planning-fallacy research. Read any one in two minutes: [`skills/`](skills).
 
 ## The one that's enforced
 
-Most rules are only as good as the model's memory of them. Secrets get a guard.
+Most rules are only as good as the model's memory of them. Secrets get a guard, two of them:
 
-`manners` ships a `PreToolUse` hook that reads every file Claude is about to write or edit.
-If the text contains something shaped like a key, the write is blocked before it touches
-the disk, and Claude is told what to do instead:
+- **The commit guard** (every agent). A git pre-commit hook scans what is staged. A key in
+  any file blocks the commit, no matter which AI, editor or human put it there.
+- **The write guard** (Claude Code plugin). A hook reads every file Claude is about to write
+  and blocks it before it touches the disk, telling Claude what to do instead:
 
 ```
 manners blocked this write to config.js: it contains what looks like a secret.
@@ -102,21 +117,21 @@ node tests/secret-guard.test.js
 # secret-guard: 12 blocked, 7 passed, end-to-end OK
 ```
 
-**Honest scope:** it guards Claude's file-writing tools. It doesn't watch shell commands,
-and anyone can edit a hook. It stops accidents, which is what actually happens.
+**Honest scope:** anyone can edit a hook, and `--no-verify` skips one. The guards stop
+accidents, which is what actually happens.
 
 ## Safe to install
 
 - **No network calls**, no telemetry, no analytics. Nothing leaves your machine.
-- **No dependencies.** Two small Node scripts using only the standard library. Read them in a minute: [`hooks/`](hooks).
-- **Fails open.** If a hook errors, your session carries on. It can never lock you out.
+- **No dependencies.** A few small Node scripts using only the standard library. Read them in a minute: [`hooks/`](hooks).
+- **Fails open.** If the write guard errors, your session carries on. It can never lock you out.
 - **The secret is never stored or printed**, not even in the block message.
 
 Exactly what runs, and how to check it yourself: [SECURITY.md](SECURITY.md).
 
 ## Who it's for
 
-Anyone using Claude Code for work that leaves the terminal: founders, agency owners,
+Anyone using an AI agent for work that leaves the terminal: founders, agency owners,
 consultants, recruiters, ops people, solo operators. If your AI drafts emails, builds pages
 customers see, handles client text, or runs with your logins, this is for you.
 
@@ -124,7 +139,7 @@ Developers are welcome too. Law 6 and law 9 matter in every repo.
 
 ## FAQ
 
-**Does it slow Claude down?**
+**Does it slow my AI down?**
 No. The laws load once per session as text. The guard runs on file writes and takes
 milliseconds.
 
@@ -133,22 +148,25 @@ Only before things that leave your folder or can't be undone. That's one line, a
 answer it once per action.
 
 **Can I turn a law off?**
-Your own instructions win. Write it in your `CLAUDE.md` ("you may send follow-ups to the
+Your own instructions win. Write it in your `AGENTS.md` ("you may send follow-ups to the
 list in leads.csv without asking") and the skill follows it.
 
-**Does this work with other agents?**
-The skills are plain markdown, so any agent that reads skills can use them. The hook format
-is Claude Code's.
+**Which AI does it work with?**
+Every one. The laws are plain markdown in `AGENTS.md`, the open standard Codex, Cursor,
+OpenCode, Copilot, Windsurf, Zed and Aider read natively, mirrored into `CLAUDE.md` and
+`GEMINI.md`. The skills live in `.agents/skills/`. The commit guard is plain git, so it
+doesn't care which model you use.
 
 ## Want your AI to remember your business, too?
 
-`manners` makes Claude **behave**. It doesn't make it **remember**.
+`manners` makes your AI **behave**. It doesn't make it **remember**.
 
 Tomorrow it will still have forgotten your clients, your team, your decisions and why you
 made them. If you want an AI that knows your business from day one and learns from every
 session, that's what I sell:
-**[Founder Brain OS](https://shahryar77.gumroad.com/l/founder-brain-os)**. One paste
-installs it, and it comes with a private founders community.
+**[Founder Brain OS](https://shahryar77.gumroad.com/l/founder-brain-os)**. A second brain
+for your business that works with any LLM. One paste installs it, and it comes with a
+private founders community.
 
 ## Contributing
 

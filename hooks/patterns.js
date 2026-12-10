@@ -3,7 +3,7 @@
 // train people to switch a guard off.
 module.exports = [
   // sk- keys (OpenAI, Anthropic and similar). The boundary matters: ".task-list-item-checkbox"
-  // contains "sk-list-item-checkbox" and would otherwise trip it.
+  // contains "sk-list-item-checkbox" and would otherwise trip it. manners:allow
   { name: 'sk- style API key', re: /(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{16,}/ },
   { name: 'Stripe secret/restricted key', re: /\b[sr]k_(live|test)_[A-Za-z0-9]{16,}/ },
   { name: 'AWS access key id', re: /\b(AKIA|ASIA)[0-9A-Z]{16}\b/ },
