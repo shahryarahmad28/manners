@@ -14,6 +14,10 @@
   <img src="https://img.shields.io/badge/dependencies-none-1c1b17?style=flat-square" alt="No dependencies">
 </p>
 
+<p align="center">
+  <img src="assets/manners-hero.gif" alt="An AI agent tries to save an API key; manners blocks it and the AI uses an environment variable instead" width="100%">
+</p>
+
 ---
 
 Coding agents got their discipline: plan first, test first, verify before you say done.
@@ -159,14 +163,19 @@ doesn't care which model you use.
 
 ## Want your AI to remember your business, too?
 
+<p align="center"><img src="assets/ladder.png" alt="The ladder: manners free, Operator Pack $29, Founder Brain OS $127, Done With You $300" width="100%"></p>
+
 `manners` makes your AI **behave**. It doesn't make it **remember**.
 
 Tomorrow it will still have forgotten your clients, your team, your decisions and why you
 made them. If you want an AI that knows your business from day one and learns from every
 session, that's what I sell:
-**[Founder Brain OS](https://shahryar77.gumroad.com/l/founder-brain-os)**. A second brain
+**[Founder Brain OS](https://aibysherry.gumroad.com/l/founder-brain-os)**. A second brain
 for your business that works with any LLM. One paste installs it, and it comes with a
 private founders community.
+
+Run an agency? The **[Operator Pack](https://aibysherry.gumroad.com/l/operator-pack)** ($29) has the copy
+linter, lead-list grader and operator AGENTS.md we run ours on.
 
 ## Contributing
 
