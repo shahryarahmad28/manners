@@ -155,10 +155,6 @@ installs it, and it comes with a private founders community.
 Broke a law in a way that isn't covered? Open an issue with the story: what happened, what
 it cost, what would have caught it. The best laws come from real damage.
 
-## Credits
-
-The skill format (iron law, gate, rationalization table) follows
-[superpowers](https://github.com/obra/superpowers) by Jesse Vincent, which did this for
-coding first. `manners` is written for the rest of the business.
+## License
 
 MIT licensed. Built by [Shehryar Ahmad](https://github.com/shahryarahmad28).
